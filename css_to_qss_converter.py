@@ -3,8 +3,8 @@
 CSS to QSS Converter Script
 
 This script converts serialized CSSStyleDeclaration from JSON files to Qt QSS
-stylesheet format. It processes JSON files from 'ayon_ui_qt/web_styles' directory
-and generates corresponding QSS styles.
+stylesheet format. It processes JSON files from 'ayon_ui_qt/web_styles'
+directory and generates corresponding QSS styles.
 
 Usage:
     uv run css_to_qss_converter.py
@@ -67,7 +67,8 @@ class CSSToQSSConverter:
     CSS_TO_QSS_MAPPING = {
         # Background properties
         "backgroundColor": "background-color",
-        "background-color": "background-color",  # Handle both camelCase and kebab-case
+        # Handle both camelCase and kebab-case
+        "background-color": "background-color",
         "backgroundImage": "background-image",
         "background-image": "background-image",
         # Color properties
@@ -105,7 +106,8 @@ class CSSToQSSConverter:
         "marginBottom": "margin-bottom",
         "marginLeft": "margin-left",
         # Font properties
-        "font": "font",  # Font shorthand - will be parsed into individual properties
+        # Font shorthand - will be parsed into individual properties
+        "font": "font",
         "fontFamily": "font-family",
         "fontSize": "font-size",
         "fontWeight": "font-weight",
@@ -248,7 +250,8 @@ class CSSToQSSConverter:
         """
         Parse CSS font shorthand into individual font properties.
 
-        CSS font syntax: [font-style] [font-variant] [font-weight] font-size [/line-height] font-family
+        CSS font syntax: [font-style] [font-variant] [font-weight] font-size
+        [/line-height] font-family
         Example: "14px / 20px \"Nunito Sans\", sans-serif"
 
         Args:
@@ -261,11 +264,18 @@ class CSSToQSSConverter:
             return {}
 
         # Parse font shorthand using regex
-        # Handle patterns like: [font-weight] font-size [/ line-height] font-family
-        # Examples: "14px / 20px \"Nunito Sans\"" or "500 14px / 20px \"Nunito Sans\""
+        # Handle patterns like:
+        #   [font-weight] font-size [/ line-height] font-family
+        # Examples: "14px / 20px \"Nunito Sans\"" or
+        #   "500 14px / 20px \"Nunito Sans\""
 
         # Try pattern with optional font-weight first
-        pattern_with_weight = r"(?:(\w+|\d+)\s+)?(\d+(?:\.\d+)?(?:px|em|rem|%|pt))\s*(?:/\s*(\d+(?:\.\d+)?(?:px|em|rem|%|pt)))?\s+(.+)"
+        pattern_with_weight = (
+            r"(?:(\w+|\d+)\s+)?"
+            r"(\d+(?:\.\d+)?(?:px|em|rem|%|pt))"
+            r"\s*(?:/\s*(\d+(?:\.\d+)?(?:px|em|rem|%|pt)))?"
+            r"\s+(.+)"
+        )
 
         match = re.match(pattern_with_weight, font_value.strip())
         if not match:
@@ -290,7 +300,8 @@ class CSSToQSSConverter:
 
         # Font family (required)
         if font_family:
-            # Clean up font family - remove extra whitespace and ensure proper quoting
+            # Clean up font family - remove extra whitespace and ensure
+            # proper quoting
             font_family = font_family.strip()
             properties["fontFamily"] = font_family
 
@@ -369,7 +380,8 @@ class CSSToQSSConverter:
         self, properties: Dict[str, str]
     ) -> Dict[str, str]:
         """
-        Optimize QSS properties by removing redundancies and invalid combinations.
+        Optimize QSS properties by removing redundancies and invalid
+        combinations.
 
         Args:
             properties: Dictionary of QSS properties
@@ -451,11 +463,13 @@ class CSSToQSSConverter:
         pseudo_state: Optional[str] = None,
     ) -> str:
         """
-        Generate compound QSS selector from Qt widget class and multiple attribute selectors.
+        Generate compound QSS selector from Qt widget class and multiple
+        attribute selectors.
 
         Args:
             widget_class: Qt widget class name (e.g., 'QPushButton')
-            selector_parts: List of (name, value) tuples for attribute selectors
+            selector_parts: List of (name, value) tuples for attribute
+                selectors
             pseudo_state: Qt pseudo-state (e.g., ':hover', ':pressed')
 
         Returns:
@@ -481,7 +495,8 @@ class CSSToQSSConverter:
         pseudo_state: Optional[str] = None,
     ) -> str:
         """
-        Generate QSS selector from Qt widget class, variant, and optional pseudo-state.
+        Generate QSS selector from Qt widget class, variant, and optional
+        pseudo-state.
 
         Args:
             widget_class: Qt widget class name (e.g., 'QPushButton')
@@ -614,7 +629,8 @@ class CSSToQSSConverter:
             widget_class: Qt widget class name
             selectors: Selector dictionary to process
             states: CSS states dictionary
-            parent_selector_parts: List of (name, value) tuples from parent selectors
+            parent_selector_parts: List of (name, value) tuples from parent
+                selectors
             parent_css_properties: Inherited CSS properties from parent
 
         Returns:
@@ -640,7 +656,8 @@ class CSSToQSSConverter:
             css_style = sel.get("CSSStyleDeclaration", {})
             merged_css_properties = parent_css_properties.copy()
             if css_style:
-                # Convert and merge properties (child properties override parent)
+                # Convert and merge properties (child properties override
+                # parent)
                 current_qss_properties = self.convert_css_properties(css_style)
                 merged_css_properties.update(current_qss_properties)
 
@@ -741,12 +758,13 @@ class CSSToQSSConverter:
                             src_prop = find_sel_prop.group(3)
                             src_buf = all_rules[src_sel]
                             find_val = re.search(
-                                f"\s({src_prop}):\s*([^;]+)", src_buf
+                                rf"\s({src_prop}):\s*([^;]+)", src_buf
                             )
                             if find_val:
                                 val = self.convert_color(find_val.group(2))
                                 logger.info(
-                                    f"  >>  {selector_name} find_val of {line!r}: {find_val.groups()} = {val}"
+                                    f"  >>  {selector_name} find_val of "
+                                    f"{line!r}: {find_val.groups()} = {val}"
                                 )
                                 buf.insert(last, f"    {prop}: {val};")
                     else:

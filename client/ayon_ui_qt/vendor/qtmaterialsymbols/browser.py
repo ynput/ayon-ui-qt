@@ -51,9 +51,9 @@ class IconModel(QtCore.QStringListModel):
 
 class IconBrowser(QtWidgets.QMainWindow):
     """
-    A small browser window that allows the user to search through all icons from
-    the available version of QtAwesome.  You can also copy the name and python
-    code for the currently selected icon.
+    A small browser window that allows the user to search through all icons
+    from the available version of QtAwesome.  You can also copy the name
+    and python code for the currently selected icon.
     """
 
     def __init__(self):
