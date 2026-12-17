@@ -36,7 +36,7 @@
 ## Project Structure
 
 - Client addon code: `client/ayon_ui_qt/` (components, style, resources, vendor)
-- Server addon: `server/` (settings, `__init__.py`)
+- Server addon: `server/` (settings, `addon.py`)
 - AYON package definition: `package.py` (addon name: `ui_qt`, version from `version`)
 - Build script: `create_package.py` — handles client zip, server files, optional frontend build
 - Dependencies in `pyproject.toml`: PySide6 >=6.7.1, qtpy >=2.3.1, ruff >=0.11.4
